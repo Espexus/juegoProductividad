@@ -1,0 +1,285 @@
+:root {
+    color-scheme: dark;
+    --color-fondo: #101820;
+    --color-superficie: #1d2b36;
+    --color-superficie-secundaria: #263946;
+    --color-texto: #f2f5f7;
+    --color-texto-secundario: #b7c5ce;
+    --color-acento: #f2b84b;
+    --color-borde: #405563;
+    --color-hp: #e35d5b;
+    --color-xp: #54bf83;
+    --color-capa: rgb(16 24 32 / 85%);
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+label {
+    color: var(--color-texto-secundario);
+    font-size: 0.9rem;
+}
+
+.caja-fixed {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: var(--color-capa);
+}
+
+.form,
+.subir-xp form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    background: var(--color-superficie);
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: min(100% - 32px, 900px);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 24px 0;
+    box-sizing: border-box;
+}
+
+.nombre-guerrero {
+    order: -1;
+    width: 100%;
+    color: var(--color-acento);
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin: auto 0;
+    padding: 20px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-borde);
+    border-radius: 16px;
+    background: var(--color-superficie);
+}
+
+.imagen-detalles,
+.imagen,
+.stats {
+    width: 100%;
+}
+
+.imagen-detalles {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.nivel {
+    align-self: flex-start;
+    color: var(--color-acento);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.imagen {
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    background: var(--color-superficie-secundaria);
+}
+
+.imagen img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.espacio-de-barra {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.texto-barra {
+    color: var(--color-texto-secundario);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.barra-total {
+    width: 100%;
+    height: 18px;
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+    border-radius: 999px;
+    background: var(--color-fondo);
+}
+
+.barra-hp,
+.barra-xp {
+    width: 0;
+    height: 100%;
+    transition: width 250ms ease;
+    /* border-radius: 999px; */
+}
+
+.barra-hp {
+    background: var(--color-hp);
+}
+
+.barra-xp {
+    background: var(--color-xp);
+}
+
+.subir-xp {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
+    background: var(--color-superficie);
+}
+
+.parte-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.boton {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 10px 16px;
+    border: 1px solid var(--color-acento);
+    border-radius: 6px;
+    background: var(--color-acento);
+    color: var(--color-fondo);
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton:hover {
+    filter: brightness(1.08);
+}
+
+.enlace-boton {
+    box-sizing: border-box;
+}
+
+@media (min-width: 600px) {
+    .main {
+        gap: 24px;
+        padding: 32px 0;
+    }
+
+    .nombre-guerrero {
+        font-size: 2rem;
+    }
+
+    .contenido {
+        flex-direction: row;
+        gap: 32px;
+        padding: 28px;
+    }
+
+    .imagen-detalles,
+    .stats {
+        flex: 1 1 0;
+        width: auto;
+    }
+
+    .imagen-detalles {
+        align-items: stretch;
+    }
+
+    .stats {
+        gap: 20px;
+    }
+
+    .boton {
+        width: auto;
+        align-self: flex-start;
+    }
+
+    .enlace-boton {
+        align-self: center;
+    }
+}
+
+@media (min-width: 900px) {
+    .contenido {
+        gap: 48px;
+        padding: 36px;
+    }
+
+    .subir-xp {
+        padding: 24px;
+    }
+}

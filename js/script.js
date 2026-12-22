@@ -1,0 +1,180 @@
+(function() {
+    let expGlobal = 0;
+    let hpGlobal = 0;
+    let nivel = 1;
+    let imagen = "";
+    let nombreJugador = "";
+
+    let registros = []
+
+    document.addEventListener("DOMContentLoaded", ()=> {
+        verificarNombre();
+
+        //traer los registros
+        registros = JSON.parse(localStorage.getItem("registros")) || [];
+        console.log(registros)
+
+        //traer las exp y hp
+        expGlobal = Number(localStorage.getItem("expJugador")) || 0;
+        expNext = Number(localStorage.getItem("expNext")) || 100;
+
+        hpGlobal = Number(localStorage.getItem("hpJugador")) || 10;
+        hpTotal = Number(localStorage.getItem("hpTotalJugador")) || 10;
+
+        nivel = Number(localStorage.getItem("nivelJugador")) || 1;
+        imagen = localStorage.getItem("imagenJugador") || "../img/nivel1.jpg";
+        nombreJugador = localStorage.getItem("nombreGuerrero") || "Guerrero";
+
+
+        //llenar con estos datos a el DOM
+        llenarDatos(expGlobal, expNext, hpGlobal, hpTotal, nivel, imagen, nombreJugador); 
+        console.log(`${expGlobal} ${hpGlobal} ${nivel} ${imagen} ${nombreJugador}`)
+    })
+
+    //llenar los datos en el DOM
+    function llenarDatos (exp, expN, hp, hpT, nv, img, name) {
+        document.getElementById("nombre-guerrero").textContent = name;
+        document.getElementById("imagen-guerrero").src = img;
+        document.getElementById("nivel").textContent = `Nivel: ${nv}`;
+
+        const hpLleno = `${(hp/hpT)*100}%`;
+        document.getElementById("barra-llena-hp").style.width = hpLleno;
+        document.getElementById("texto-hp").textContent = `HP: ${hp}/${hpT}`
+
+        const expLleno = `${(exp/expN)*100}%`;
+        document.getElementById("barra-llena-xp").style.width = expLleno;
+        document.getElementById("texto-xp").textContent = `XP: ${exp}/${expN}`
+        
+    }
+    
+    //funcion que llena unicamente el exp
+    // function actualizarExp (exp, expN) {
+    //     const expLleno = `${(exp/expN)*100}%`;
+    //     document.getElementById("barra-llena-xp").style.width = expLleno;
+    //     document.getElementById("texto-xp").textContent = `XP: ${exp}/${expN}`
+    // }
+
+    // //funcion que actualiza el hp del jugador
+    // function actualizarHp (hp, hpT) {
+    //     const hpLleno = `${(hp/hpT)*100}%`;
+    //     document.getElementById("barra-llena-hp").style.width = hpLleno;
+    //     document.getElementById("texto-hp").textContent = `XP: ${hp}/${hpT}`
+    // }
+
+    // function actualizarImagen (img) {
+    //     document.getElementById("imagen-guerrero").src = img;
+
+    // }
+
+    //que pregunte al cargar si ya tiene nombre definido, si si, no muestra la pestaña de nombre
+    function verificarNombre () {
+        if(localStorage.getItem("nombreGuerrero")) {
+            const cajaNombreDelGuerrero = document.getElementById("caja-nombre-guerrero");
+            cajaNombreDelGuerrero.style.display = "none";
+        }
+    }
+
+    // leer el nombre del guerrero y guardarlo en la base de datos
+    const formularioNombre = document.getElementById("form-nombre-guerrero");
+    formularioNombre.addEventListener("submit", (e)=> {
+        e.preventDefault();
+
+        const datos = new FormData(formularioNombre);
+        const nombreGuerrero = datos.get("nombre");
+        console.log(nombreGuerrero);
+
+        localStorage.setItem("nombreGuerrero", nombreGuerrero);
+        console.log(localStorage.getItem("nombreGuerrero"));
+
+        window.location.reload();
+    })
+
+    //registro de actividad
+    const formularioRegistroActividad = document.getElementById("formulario-registro-xp");
+    formularioRegistroActividad.addEventListener("submit", (e)=> {
+        e.preventDefault();
+
+        const datos = new FormData(formularioRegistroActividad);
+        const tiempo = datos.get("tiempo");
+        const utilidad = Number(datos.get("utilidad"));
+        const descripcion = datos.get("descripcion");
+        const tipo = "avance"
+        const fecha = new Date().toLocaleString();
+
+        const expGenerada = tiempo*utilidad
+
+        crearRegistro(tiempo, utilidad, descripcion, tipo, fecha)
+        subirExp(expGenerada);
+
+        formularioRegistroActividad.reset();
+
+    })
+
+    //funcion que crea los registros
+    function crearRegistro (t, util, desc, type, f) {
+        const miRegistro = {
+            "tipo" : type,
+            "tiempo" : t,
+            "utilidad": util,
+            "descripcion": desc,
+            "fecha": f
+        }
+
+        registros.push(miRegistro);
+        localStorage.setItem("registros", JSON.stringify(registros))
+        console.log(registros);
+    }
+
+    //funcion para la subida de puntos de experiencia
+    function subirExp (xp) {
+        const nuevaExp = xp + expGlobal;
+        if(nuevaExp >= expNext) {
+            expGlobal = nuevaExp
+            subidaDeNivel()
+            console.log("subiste de nivel");
+
+            // actualizarHp(hpGlobal, hpTotal)
+            // actualizarImagen(imagen)
+        }   else {
+            expGlobal = nuevaExp;
+            localStorage.setItem("expJugador", expGlobal)
+        }
+        // actualizarExp(expGlobal, expNext)
+        llenarDatos(expGlobal, expNext, hpGlobal, hpTotal, nivel, imagen, nombreJugador)
+    }
+
+    // que pasara si sube de nivel
+    function subidaDeNivel () {
+        hps = [10, 20, 50, 100, 250, 500, 1000, 3000, 10000]
+        expss = [100, 200, 500, 1000, 2500, 5000, 10000, 30000, 100000];
+        imgss = ["../img/nivel1.jpg", "../img/nivel2.jpg", "../img/nivel3.jpg", "../img/nivel4.jpg", "../img/nivel5.jpg", "../img/nivel6.jpg", "../img/nivel7.jpg", "../img/nivel8.jpg", "../img/nivel9.jpg", "../img/nivel10.jpg"]
+
+        while (expGlobal > expNext) {
+            console.expGlobal
+
+            nivel = nivel +1;
+            localStorage.setItem("nivelJugador", nivel);
+
+            expGlobal = expGlobal - expNext;
+            localStorage.setItem("expJugador", expGlobal);
+
+            expNext = expss[nivel-1]
+            localStorage.setItem("expNext", expNext);
+
+            hpGlobal = hps[nivel-1]
+            localStorage.setItem("hpJugador", hpGlobal);
+            hpTotal = hpGlobal
+            localStorage.setItem("hpJugador", hpTotal);
+
+            imagen = imgss[nivel-1];
+            localStorage.setItem("imagenJugador", imagen);
+
+
+            console.log(expGlobal)
+        }
+
+    }
+
+
+
+})()

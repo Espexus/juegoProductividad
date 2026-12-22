@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guerrero de la productividad</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="img/icono.jpg" type="image/x-icon">
+</head>
+<body>
+    <div class="caja-fixed" id="caja-nombre-guerrero">
+        <form id="form-nombre-guerrero" class="form">
+            <label for="nombre">Nombre para tu guerrero:</label>
+            <input type="text"  placeholder="Guerrero" id="nombre" name="nombre">
+
+            <input type="submit" value="Guardar" class="boton">
+        </form>
+    </div>
+
+    <section class="main">
+        <div class="nombre-guerrero" id="nombre-guerrero"></div>
+        <div class="contenido">
+            <div class="imagen-detalles">
+                <div class="nivel" id="nivel"></div>
+                <div class="imagen">
+                    <img src="" alt="Tu guerrero" id="imagen-guerrero">
+                </div>
+            </div>
+            <div class="stats">
+                <div class="espacio-de-barra">
+                    <div class="texto-barra" id="texto-hp">hp:</div>
+                    <div class="barra-total" id="barra-total-hp">
+                        <div id="barra-llena-hp" class="barra-hp"></div>
+                    </div>
+                </div>
+                <div class="espacio-de-barra">
+                    <div class="texto-barra" id="texto-xp">xp:</div>
+                    <div class="barra-total" id="barra-total-xp">
+                        <div id="barra-llena-xp" class="barra-xp"></div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="subir-xp">
+            <form id="formulario-registro-xp">
+                <div class="parte-form">
+                    <label for="tiempo">Tiempo:</label>
+                    <input id="tiempo" name="tiempo" type="number" placeholder="60">
+                </div>
+                <div class="parte-form">
+                    <label for="utilidad">Utilidad:</label>
+                    <select name="utilidad" id="utilidad">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                    </select>
+                </div>
+                <div class="parte-form">
+                    <textarea name="descripcion" id="descripcion" placeholder="Describe la actividad realizada"></textarea>
+                </div>
+
+                <input type="submit" value="Registrar" class="boton">
+            </form>
+        </div>
+
+        <a href="html/registros.html" class="enlace-boton boton">Registros</a>
+    </section>
+
+
+    <script src="js/script.js"></script>
+</body>
+</html>
