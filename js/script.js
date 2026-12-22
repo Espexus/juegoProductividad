@@ -22,7 +22,7 @@
         hpTotal = Number(localStorage.getItem("hpTotalJugador")) || 10;
 
         nivel = Number(localStorage.getItem("nivelJugador")) || 1;
-        imagen = localStorage.getItem("imagenJugador") || "../img/nivel1.jpg";
+        imagen = localStorage.getItem("imagenJugador") || "img/nivel1.jpg";
         nombreJugador = localStorage.getItem("nombreGuerrero") || "Guerrero";
 
 
@@ -147,7 +147,7 @@
     function subidaDeNivel () {
         hps = [10, 20, 50, 100, 250, 500, 1000, 3000, 10000]
         expss = [100, 200, 500, 1000, 2500, 5000, 10000, 30000, 100000];
-        imgss = ["../img/nivel1.jpg", "../img/nivel2.jpg", "../img/nivel3.jpg", "../img/nivel4.jpg", "../img/nivel5.jpg", "../img/nivel6.jpg", "../img/nivel7.jpg", "../img/nivel8.jpg", "../img/nivel9.jpg", "../img/nivel10.jpg"]
+        imgss = ["img/nivel1.jpg", "img/nivel2.jpg", "img/nivel3.jpg", "img/nivel4.jpg", "img/nivel5.jpg", "img/nivel6.jpg", "img/nivel7.jpg", "img/nivel8.jpg", "img/nivel9.jpg", "img/nivel10.jpg"]
 
         while (expGlobal > expNext) {
             console.expGlobal
