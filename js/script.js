@@ -58,7 +58,9 @@
     function actualizarHp (hp, hpT) {
         console.log("se ejecuta actualizar hp")
         if (hp <= 0) {
-            morir();
+            alert("Moriste bro, te quedaste sin vida, ahora inicia de nuevo");
+            localStorage.clear();
+            window.location.reload();
         } else {
             const hpLleno = `${(hp/hpT)*100}%`;
             console.log(`${hp} ${hpT} ${hpLleno}`)
