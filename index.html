@@ -44,8 +44,10 @@
             
         </div>
 
-        <div class="subir-xp">
+        <div class="contenedor-horizontal">
+            <div class="subir-xp">
             <form id="formulario-registro-xp">
+                <h3>Ganancia de exp</h3>
                 <div class="parte-form">
                     <label for="tiempo">Tiempo:</label>
                     <input id="tiempo" name="tiempo" type="number" placeholder="60">
@@ -65,7 +67,33 @@
 
                 <input type="submit" value="Registrar" class="boton">
             </form>
+            </div>
+
+            <div class="subir-xp">
+                <form id="formulario-registro-hp">
+                    <h3>Pérdida de hp</h3>
+                    <div class="parte-form">
+                        <label for="tiempo">Tiempo:</label>
+                        <input id="tiempo" name="tiempo" type="number" placeholder="60">
+                    </div>
+                    <div class="parte-form">
+                        <label for="utilidad">Utilidad:</label>
+                        <select name="utilidad" id="utilidad">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                    <div class="parte-form">
+                        <textarea name="descripcion" id="descripcion" placeholder="Describe la actividad que fallaste"></textarea>
+                    </div>
+
+                    <input type="submit" value="Registrar" class="boton">
+                </form>
+            </div>
         </div>
+        
 
         <a href="html/registros.html" class="enlace-boton boton">Registros</a>
     </section>

@@ -1,0 +1,130 @@
+:root {
+    color-scheme: dark;
+    --color-fondo: #101820;
+    --color-superficie: #1d2b36;
+    --color-superficie-secundaria: #263946;
+    --color-texto: #f2f5f7;
+    --color-texto-secundario: #b7c5ce;
+    --color-borde: #405563;
+    --color-acento: #f2b84b;
+    --color-avance: #54bf83;
+    --color-dano: #e35d5b;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.registros-contenedor {
+    display: grid;
+    gap: 16px;
+    width: min(100% - 32px, 900px);
+    margin: 0 auto;
+    padding: 24px 0;
+    box-sizing: border-box;
+}
+
+.registro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-borde);
+    border-left: 4px solid var(--color-tipo);
+    border-radius: 12px;
+    background: var(--color-superficie);
+}
+
+.avance {
+    --color-tipo: var(--color-avance);
+}
+
+.herida {
+    --color-tipo: var(--color-dano);
+}
+
+.registro-fecha {
+    color: var(--color-texto-secundario);
+    font-size: 0.85rem;
+}
+
+.registro-detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.registro-dato {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.registro-descripcion {
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--color-superficie-secundaria);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.boton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: min(100% - 32px, 900px);
+    margin: 0 auto 24px;
+    padding: 10px 16px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-acento);
+    border-radius: 6px;
+    background: var(--color-acento);
+    color: var(--color-fondo);
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+.boton:hover {
+    filter: brightness(1.08);
+}
+
+.boton:focus-visible {
+    outline: 2px solid var(--color-texto);
+    outline-offset: 3px;
+}
+
+@media (min-width: 600px) {
+    .registros-contenedor {
+        gap: 20px;
+        padding: 32px 0;
+    }
+
+    .registro {
+        gap: 16px;
+        padding: 20px;
+    }
+
+    .registro-detalles {
+        flex-direction: row;
+        gap: 24px;
+    }
+}
+
+@media (min-width: 900px) {
+    .registros-contenedor {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        padding: 40px 0;
+    }
+}

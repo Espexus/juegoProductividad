@@ -22,7 +22,7 @@
         hpTotal = Number(localStorage.getItem("hpTotalJugador")) || 10;
 
         nivel = Number(localStorage.getItem("nivelJugador")) || 1;
-        imagen = localStorage.getItem("imagenJugador") || "img/nivel1.jpg";
+        imagen = localStorage.getItem("imagenJugador") || "img/nivel1.jpeg";
         nombreJugador = localStorage.getItem("nombreGuerrero") || "Guerrero";
 
 
@@ -55,11 +55,20 @@
     // }
 
     // //funcion que actualiza el hp del jugador
-    // function actualizarHp (hp, hpT) {
-    //     const hpLleno = `${(hp/hpT)*100}%`;
-    //     document.getElementById("barra-llena-hp").style.width = hpLleno;
-    //     document.getElementById("texto-hp").textContent = `XP: ${hp}/${hpT}`
-    // }
+    function actualizarHp (hp, hpT) {
+        console.log("se ejecuta actualizar hp")
+        if (hp <= 0) {
+            morir();
+        } else {
+            const hpLleno = `${(hp/hpT)*100}%`;
+            console.log(`${hp} ${hpT} ${hpLleno}`)
+            document.getElementById("barra-llena-hp").style.width = hpLleno;
+            document.getElementById("texto-hp").textContent = `XP: ${hp}/${hpT}`
+
+            hpGlobal = hp;
+            localStorage.setItem("hpJugador", hp);
+        }
+    }
 
     // function actualizarImagen (img) {
     //     document.getElementById("imagen-guerrero").src = img;
@@ -97,7 +106,7 @@
         const datos = new FormData(formularioRegistroActividad);
         const tiempo = datos.get("tiempo");
         const utilidad = Number(datos.get("utilidad"));
-        const descripcion = datos.get("descripcion");
+        const descripcion = datos.get("descripcion") || "hoy me siento productivo";
         const tipo = "avance"
         const fecha = new Date().toLocaleString();
 
@@ -147,7 +156,7 @@
     function subidaDeNivel () {
         hps = [10, 20, 50, 100, 250, 500, 1000, 3000, 10000]
         expss = [100, 200, 500, 1000, 2500, 5000, 10000, 30000, 100000];
-        imgss = ["img/nivel1.jpg", "img/nivel2.jpg", "img/nivel3.jpg", "img/nivel4.jpg", "img/nivel5.jpg", "img/nivel6.jpg", "img/nivel7.jpg", "img/nivel8.jpg", "img/nivel9.jpg", "img/nivel10.jpg"]
+        imgss = ["img/nivel1.jpeg", "img/nivel2.jpeg", "img/nivel3.jpeg", "img/nivel4.jpeg", "img/nivel5.jpeg", "img/nivel6.jpeg", "img/nivel7.jpeg", "img/nivel8.jpeg", "img/nivel9.jpeg", "img/nivel10.jpeg"]
 
         while (expGlobal > expNext) {
             console.expGlobal
@@ -174,6 +183,29 @@
         }
 
     }
+
+    //registro de bajada de hp
+    const formularioRegistrohp = document.getElementById("formulario-registro-hp");
+    formularioRegistrohp.addEventListener("submit", (e)=> {
+        e.preventDefault();
+
+        const datos = new FormData(formularioRegistrohp);
+        const tiempo = datos.get("tiempo");
+        const utilidad = Number(datos.get("utilidad"));
+        const descripcion = datos.get("descripcion") || "he fallado con mi entrenamiento";
+        const tipo = "herida";
+        const fecha = new Date().toLocaleString();
+
+        const dano = (tiempo*utilidad)/10
+        const hpRestante = hpGlobal - dano;
+
+        actualizarHp(hpRestante, hpGlobal);
+        crearRegistro(tiempo, utilidad, descripcion, tipo, fecha);
+
+        formularioRegistrohp.reset();
+
+    })
+    
 
 
 
